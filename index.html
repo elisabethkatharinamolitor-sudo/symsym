@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #000;
+    }
+
+    #wrap {
+      width: min(960px, 95vw);
+      position: relative;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      background: #000;
+      display: block;
+      pointer-events: none;
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(0,0,0,0.35);
+    }
+
+    #startBtn {
+      font-size: 20px;
+      padding: 16px 26px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    video {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="wrap">
+    <canvas id="c"></canvas>
+
+    <div id="overlay">
+      <button id="startBtn">▶ Start</button>
+    </div>
+
+    <video
+      id="v"
+      playsinline
+      preload="auto"
+      controlslist="nodownload noplaybackrate noremoteplayback"
+      disablepictureinpicture
+      oncontextmenu="return false"
+    >
+      <source src="symsym.mp4" type="video/mp4">
+      Dein Browser unterstützt dieses Video nicht.
+    </video>
+  </div>
+
+  <script>
+    const v = document.getElementById("v");
+    const c = document.getElementById("c");
+    const ctx = c.getContext("2d");
+    const overlay = document.getElementById("overlay");
